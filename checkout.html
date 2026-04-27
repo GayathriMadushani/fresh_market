@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary | Fresh Market</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        .checkout-body {
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .checkout-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+        .success-icon {
+            font-size: 50px;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+        .order-table {
+            width: 100%;
+            margin: 25px 0;
+            border-collapse: collapse;
+        }
+        .order-table th {
+            text-align: left;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            color: #7f8c8d;
+        }
+        .order-table td {
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f1f1;
+            text-align: left;
+        }
+        .final-total-row {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        .btn-confirm {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn-confirm:hover { background: #2ecc71; }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* NEW input style */
+        .customer-input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body class="checkout-body">
+
+<div class="checkout-card">
+    <i class="fas fa-clipboard-check success-icon"></i>
+    <h2>Order Summary</h2>
+    <p>Review your items before final processing</p>
+
+    <!-- ✅ NEW NAME INPUT -->
+    <input type="text" id="customerName" class="customer-input" placeholder="Enter your name">
+
+    <table class="order-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th style="text-align: right;">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody id="summary-items"></tbody>
+    </table>
+
+    <div class="final-total-row">
+        <span>Total Amount:</span>
+        <span id="final-price">$0.00</span>
+    </div>
+
+    <button class="btn-confirm" onclick="finishOrder()">Place Order Now</button>
+    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Shopping</a>
+</div>
+
+<script>
+function loadOrder() {
+    const order = JSON.parse(localStorage.getItem("order")) || [];
+    const container = document.getElementById("summary-items");
+    const priceEl = document.getElementById("final-price");
+    
+    if (order.length === 0) {
+        container.innerHTML = "<tr><td colspan='2' style='text-align:center;'>No items found.</td></tr>";
+        return;
+    }
+
+    let total = 0;
+    container.innerHTML = order.map(item => {
+        const subtotal = item.price * item.qty;
+        total += subtotal;
+        return `
+            <tr>
+                <td>
+                    <strong>${item.name}</strong><br>
+                    <small>$${item.price.toFixed(2)} x ${item.qty}</small>
+                </td>
+                <td style="text-align: right; font-weight: 600;">
+                    $${subtotal.toFixed(2)}
+                </td>
+            </tr>
+        `;
+    }).join('');
+
+    priceEl.innerText = `$${total.toFixed(2)}`;
+}
+
+// ✅ FINAL FUNCTION (CONNECTED TO MYSQL)
+function finishOrder() {
+    const name = document.getElementById("customerName").value;
+    const order = JSON.parse(localStorage.getItem("order")) || [];
+
+    if (!name) {
+        alert("Please enter your name");
+        return;
+    }
+
+    if (order.length === 0) {
+        alert("No items in order");
+        return;
+    }
+
+    fetch("http://localhost:3000/order", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name: name,
+            product: JSON.stringify(order)
+        })
+    })
+    .then(res => res.text())
+    .then(data => {
+        alert("🎉 Order placed successfully!");
+
+        localStorage.removeItem("cart");
+        localStorage.removeItem("order");
+
+        window.location.href = "index.html";
+    })
+    .catch(err => {
+        console.error(err);
+        alert("❌ Error saving order");
+    });
+}
+
+window.onload = loadOrder;
+</script>
+
+    
+
+</body>
+</html>

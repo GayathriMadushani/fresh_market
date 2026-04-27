@@ -1,0 +1,47 @@
+<h2>🧾 Invoice</h2>
+
+<div id="invoice"></div>
+
+<script>
+const id = new URLSearchParams(window.location.search).get("id");
+
+fetch("http://localhost:3000/invoice/" + id)
+.then(res => res.json())
+.then(order => {
+
+    let total = 0;
+
+    const products = JSON.parse(order.product);
+
+    document.getElementById("invoice").innerHTML = `
+        <h3>Customer: ${order.name}</h3>
+
+        <table border="1" width="100%">
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+            </tr>
+
+            ${products.map(p => {
+                let subtotal = p.price * p.qty;
+                total += subtotal;
+
+                return `
+                    <tr>
+                        <td>${p.name}</td>
+                        <td>${p.price}</td>
+                        <td>${p.qty}</td>
+                        <td>${subtotal}</td>
+                    </tr>
+                `;
+            }).join("")}
+        </table>
+
+        <h2>Total: ${total}</h2>
+
+        <button onclick="window.print()">🖨 Print Invoice</button>
+    `;
+});
+</script>

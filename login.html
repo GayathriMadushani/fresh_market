@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Fresh Market</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* CARD */
+.login-card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    width: 350px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+p {
+    color: #777;
+}
+
+/* INPUTS */
+.input-group {
+    margin: 15px 0;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+/* BUTTON */
+.btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* COLORS */
+.btn-login {
+    background: #27ae60;
+    color: white;
+}
+.btn-login:hover {
+    background: #2ecc71;
+}
+
+.btn-google {
+    background: #db4437;
+    color: white;
+}
+.btn-facebook {
+    background: #4267B2;
+    color: white;
+}
+.btn-passkey {
+    background: #555;
+    color: white;
+}
+.btn-admin {
+    background: black;
+    color: white;
+}
+
+/* SMALL TEXT */
+.link {
+    margin-top: 10px;
+    display: block;
+    color: #3498db;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+    <h1>Fresh Market</h1>
+    <p>Login to continue</p>
+
+    <!-- LOGIN FORM -->
+    <div class="input-group">
+        <input type="text" id="username" placeholder="Username">
+    </div>
+
+    <div class="input-group">
+        <input type="password" id="password" placeholder="Password">
+    </div>
+
+    <button class="btn btn-login" onclick="loginUser()">Login</button>
+
+    <span class="link" onclick="showSignup()">Create Account</span>
+
+    <hr>
+
+    <!-- SOCIAL LOGIN -->
+    <button class="btn btn-google"><i class="fab fa-google"></i> Continue with Google</button>
+    <button class="btn btn-facebook"><i class="fab fa-facebook"></i> Continue with Facebook</button>
+    <button class="btn btn-passkey"><i class="fas fa-key"></i> Continue with Passkey</button>
+
+    <hr>
+
+    <!-- ADMIN -->
+    <button class="btn btn-admin" onclick="adminLogin()">Admin Login</button>
+</div>
+
+<script>
+function loginUser() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    if (user === "" || pass === "") {
+        alert("Enter username and password");
+        return;
+    }
+
+    // TEMP LOGIN (frontend only)
+    alert("User login successful!");
+    window.location.href = "index.html";
+}
+
+function adminLogin() {
+    alert("Admin login");
+    window.location.href = "admin.html";
+}
+
+function showSignup() {
+    window.location.href = "signup.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    h2 {
+      text-align: center;
+      color: white;
+      padding: 20px;
+      margin: 0;
+      background: rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    /* INPUT AREA */
+    .form-box {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      padding: 20px;
+      flex-wrap: wrap;
+    }
+
+    input {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      width: 180px;
+    }
+
+    input:focus {
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    /* LIST */
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 500px;
+      margin: 20px auto;
+    }
+
+    li {
+      background: white;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>⚙️ Admin Panel</h2>
+
+<div class="form-box">
+  <input id="name" placeholder="Product name">
+  <input id="price" placeholder="Price">
+  <input id="category" placeholder="Category">
+
+  <button onclick="addProduct()">Add Product</button>
+</div>
+
+<ul id="list"></ul>
+
+<script>
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+function addProduct() {
+  let p = {
+    id: Date.now(),
+    name: document.getElementById("name").value,
+    price: document.getElementById("price").value,
+    category: document.getElementById("category").value
+  };
+
+  products.push(p);
+  localStorage.setItem("products", JSON.stringify(products));
+  showProducts();
+}
+
+function showProducts() {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  products.forEach(p => {
+    list.innerHTML += `
+      <li>
+        <span>${p.name} (${p.category})</span>
+        <b>$${p.price}</b>
+      </li>
+    `;
+  });
+}
+
+showProducts();
+</script>
+
+</body>
+</html>
